@@ -144,56 +144,6 @@
         margin-top: 30px;
         background: rgb(255 250 245 / 55%);
       }
-      .memories {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 12px;
-      }
-      .memory {
-        background: #eee5db;
-        padding: 20px 14px;
-        text-align: center;
-        border: 1px solid #e2d6ca;
-        border-radius: 14px;
-        line-height: 1.6;
-        overflow-wrap: anywhere;
-      }
-      .memory .emoji {
-        display: block;
-        font-size: 25px;
-        margin-bottom: 6px;
-      }
-      .memory small {
-        color: #59483e;
-      }
-      .memory-form {
-        margin-top: 20px;
-      }
-      .memory-form label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: 700;
-      }
-      .memory-form button {
-        margin-top: 10px;
-      }
-      textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #b99c88;
-        border-radius: 10px;
-        background: #fffaf5;
-        color: #59483e;
-        font:
-          15px/1.5 Georgia,
-          serif;
-        resize: vertical;
-      }
-      .memory-status {
-        min-height: 1.5em;
-        margin: 10px 0 0;
-        color: #59483e;
-      }
       .future {
         text-align: center;
         background: linear-gradient(145deg, #ead8ca, #f5eade);
@@ -664,9 +614,7 @@
       }
       .panel {
         display: grid;
-        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
-        align-items: start;
-        column-gap: clamp(24px, 5vw, 62px);
+        grid-template-columns: 1fr;
         row-gap: 22px;
         margin-top: 74px;
         padding: clamp(26px, 5vw, 54px);
@@ -677,57 +625,75 @@
       .memory-copy {
         grid-column: 1;
       }
-      .memory-copy p {
-        max-width: 310px;
+      .photo-album {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .photo-count {
+        display: inline-block;
+        margin-top: 16px;
         color: var(--ink-soft);
-        line-height: 1.7;
+        font:
+          700 11px/1.5 Arial,
+          sans-serif;
+        letter-spacing: 1px;
+        white-space: nowrap;
       }
-      .memories {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+      .photo-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        align-items: start;
+        gap: 14px;
       }
-      .memory {
-        min-height: 130px;
-        padding: 22px 16px;
+      .photo-card,
+      .photo-empty {
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
         border: 1px solid #e0d1bf;
         border-radius: 4px;
         background: var(--paper-light);
-        color: var(--ink);
-        text-align: left;
       }
-      .memory .emoji {
-        margin-bottom: 20px;
-        color: var(--rose-dark);
-        text-align: left;
+      .photo-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background: #e9ded1;
+        object-fit: cover;
       }
-      .memory small {
-        color: var(--ink);
+      .photo-card figcaption {
+        overflow: hidden;
+        padding: 9px 12px;
+        color: var(--ink-soft);
         font:
-          15px/1.5 Georgia,
-          serif;
+          12px/1.5 Arial,
+          sans-serif;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
-      .memory-form {
-        grid-column: 1;
-        grid-row: 2;
-        margin-top: 0;
+      .photo-empty {
+        display: grid;
+        min-height: 220px;
+        padding: 18px;
+        place-content: center;
+        grid-column: 1 / -1;
+        border-style: dashed;
+        color: var(--ink-soft);
+        text-align: center;
       }
-      .memory-form label {
-        color: var(--ink);
-        font-size: 14px;
+      .photo-empty-icon {
+        color: #a56d62;
+        font:
+          30px/1 Arial,
+          sans-serif;
       }
-      textarea {
-        border-color: #b59c89;
-        border-radius: 3px;
-        background: var(--paper-light);
-      }
-      .memory-form .primary {
-        border-radius: 3px;
-        background: var(--rose-dark);
-      }
-      .memory-form .primary:hover {
-        background: #512e35;
+      .photo-status {
+        min-height: 1.5em;
+        margin: 10px 0 0;
+        color: var(--ink-soft);
+        font:
+          12px/1.5 Arial,
+          sans-serif;
       }
       .future {
         position: relative;
@@ -798,8 +764,7 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .panel {
-          grid-template-columns: 1fr 1.2fr;
-          column-gap: 24px;
+          grid-template-columns: 1fr;
         }
       }
       @media (max-width: 680px) {
@@ -895,16 +860,13 @@
           padding: 24px 20px;
         }
         .memory-copy,
-        .memories,
-        .memory-form {
+        .photo-album {
           grid-column: 1;
           grid-row: auto;
         }
-        .memory-copy p {
-          margin-bottom: 0;
-        }
-        .memory-form {
-          margin-top: 6px;
+        .photo-gallery {
+          grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+          gap: 10px;
         }
         .future {
           padding: 44px 22px;
@@ -999,37 +961,30 @@
             </p>
           </article>
         </section>
-        <section class="panel">
+        <section class="panel" aria-labelledby="photoheading">
           <div class="memory-copy">
             <div class="kicker rose">02 / THE SCRAPBOOK</div>
-            <h2><i>Our favorite moments</i></h2>
-            <p>
-              The little scenes that stay with us long after the day is done.
-              Add one to keep it close.
+            <h2 id="photoheading"><i>Our favorite moments</i></h2>
+            <span class="photo-count" id="photocount" aria-live="polite">
+              0 PHOTOS
+            </span>
+          </div>
+          <div class="photo-album">
+            <div
+              class="photo-gallery"
+              id="photogallery"
+              role="group"
+              aria-label="Photo gallery"
+            >
+              <div class="photo-empty" id="photoempty" aria-hidden="true">
+                <span class="photo-empty-icon">▧</span>
+              </div>
+            </div>
+            <p class="photo-status" id="photostatus" role="status">
+              Put image files in <code>photos/</code> and add their filenames to
+              <code>photos/gallery.js</code>.
             </p>
           </div>
-          <div class="memories" id="memories">
-            <div class="memory">
-              <span class="emoji" aria-hidden="true">📷</span>
-              <small>Our first memories</small>
-            </div>
-            <div class="memory">
-              <span class="emoji" aria-hidden="true">🌻</span>
-              <small>Our happiest days</small>
-            </div>
-          </div>
-          <form class="memory-form" id="memoryform">
-            <label for="memorycaption">Add a moment to remember</label>
-            <textarea
-              id="memorycaption"
-              rows="3"
-              maxlength="280"
-              required
-              placeholder="One moment I'll always remember..."
-            ></textarea>
-            <button class="primary" type="submit">Save this memory</button>
-            <p class="memory-status" id="memorystatus" role="status"></p>
-          </form>
         </section>
         <section class="future">
           <div style="font-size: 30px">∞</div>
@@ -1045,6 +1000,7 @@
       </section>
       <footer>Made with love, for my favorite person.</footer>
     </main>
+    <script src="photos/gallery.js"></script>
     <script>
       const letters = [
         {
@@ -1087,7 +1043,7 @@ I'm grateful that our story is still being written, and that we still have room 
           preview: "Things I don't say enough",
           body: `Thank you for the little things that might seem ordinary to you. Thank you for the conversations, the updates about your day, the random stories, and the moments when you let me into your world.
 
-Thank you for allowing me to know different sides of you. The cheerful one, the quiet one, the tired one, the serious one, and the version of you that doesn't always have the words to explain how she feels.
+Thank you for allowing me to know different sides of you. The cheerful one, the quiet one, the tired one, the serious one, and the version of you that doesn't always have the words.
 
 You don't have to make every day extraordinary for me to appreciate you. Your presence in my life already means so much.`,
         },
@@ -1183,74 +1139,73 @@ I love you, wifey. Happy two years. ♡`,
         }
       });
 
-      const memoryForm = document.getElementById("memoryform");
-      const memoryInput = document.getElementById("memorycaption");
-      const memoriesGrid = document.getElementById("memories");
-      const memoryStatus = document.getElementById("memorystatus");
-      const memoryStorageKey = "jana-saved-memories";
-      let savedMemories = [];
+      const photoGallery = document.getElementById("photogallery");
+      const photoEmptyState = document.getElementById("photoempty");
+      const photoCount = document.getElementById("photocount");
+      const photoStatus = document.getElementById("photostatus");
+      const photoFiles = window.janaPhotoFiles;
 
-      function renderMemory(caption) {
-        const card = document.createElement("div");
-        card.className = "memory";
-        const icon = document.createElement("span");
-        icon.className = "emoji";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = "♡";
-        const text = document.createElement("small");
-        text.textContent = caption;
-        card.append(icon, text);
-        memoriesGrid.appendChild(card);
+      function updatePhotoCount(count) {
+        photoCount.textContent = `${count} ${count === 1 ? "PHOTO" : "PHOTOS"}`;
       }
 
-      try {
-        const storedMemories = localStorage.getItem(memoryStorageKey);
-        if (storedMemories) {
-          const parsedMemories = JSON.parse(storedMemories);
-          if (
-            !Array.isArray(parsedMemories) ||
-            !parsedMemories.every(
-              (memory) => typeof memory === "string" && memory.trim(),
-            )
-          ) {
-            throw new Error("Saved memories have an invalid format.");
+      function renderPhoto(fileName) {
+        if (
+          typeof fileName !== "string" ||
+          fileName.trim() !== fileName ||
+          !fileName ||
+          fileName === "." ||
+          fileName === ".." ||
+          /[\\/]/.test(fileName)
+        ) {
+          return false;
+        }
+
+        const figure = document.createElement("figure");
+        figure.className = "photo-card";
+        const image = document.createElement("img");
+        const caption =
+          fileName
+            .replace(/\.[^.]+$/, "")
+            .replace(/[-_]+/g, " ")
+            .trim() || "Photo memory";
+        image.src = `photos/${encodeURIComponent(fileName)}`;
+        image.alt = caption || "Photo memory";
+        image.loading = "lazy";
+        const figcaption = document.createElement("figcaption");
+        figcaption.textContent = caption;
+        image.addEventListener("error", () => {
+          figure.remove();
+          const remaining = photoGallery.querySelectorAll(".photo-card").length;
+          updatePhotoCount(remaining);
+          if (remaining === 0) {
+            photoGallery.appendChild(photoEmptyState);
           }
-          savedMemories = parsedMemories;
-          savedMemories.forEach(renderMemory);
-        }
-      } catch (error) {
-        memoryStatus.textContent =
-          "Saved memories could not be loaded from this browser.";
+          photoStatus.textContent = `Could not load ${fileName}. Check that it is in photos/ and listed in photos/gallery.js.`;
+        });
+        figure.append(image, figcaption);
+        photoGallery.appendChild(figure);
+        return true;
       }
 
-      memoryInput.addEventListener("input", () =>
-        memoryInput.setCustomValidity(""),
-      );
-      memoryForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const caption = memoryInput.value.trim();
-        if (!caption) {
-          memoryInput.setCustomValidity("Please enter a memory before saving.");
-          memoryInput.reportValidity();
-          return;
+      if (Array.isArray(photoFiles)) {
+        const uniqueFiles = [...new Set(photoFiles)];
+        const renderedPhotos = uniqueFiles.filter(renderPhoto).length;
+        const invalidEntries = uniqueFiles.length - renderedPhotos;
+        if (renderedPhotos > 0) {
+          photoEmptyState.remove();
+          updatePhotoCount(renderedPhotos);
+          photoStatus.textContent = `${renderedPhotos} ${
+            renderedPhotos === 1 ? "photo" : "photos"
+          } listed in photos/gallery.js.`;
+        } else if (invalidEntries > 0) {
+          photoStatus.textContent =
+            "Check photos/gallery.js: photo entries should be filenames inside photos/.";
         }
-        memoryInput.setCustomValidity("");
-        const updatedMemories = [...savedMemories, caption];
-        try {
-          localStorage.setItem(
-            memoryStorageKey,
-            JSON.stringify(updatedMemories),
-          );
-        } catch (error) {
-          memoryStatus.textContent =
-            "This memory could not be saved. Check your browser storage settings and try again.";
-          return;
-        }
-        savedMemories = updatedMemories;
-        renderMemory(caption);
-        memoryInput.value = "";
-        memoryStatus.textContent = "Memory saved in this browser.";
-      });
+      } else {
+        photoStatus.textContent =
+          "The photo list could not be loaded. Check that photos/gallery.js exists.";
+      }
     </script>
   </body>
 </html>
