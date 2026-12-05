@@ -237,31 +237,754 @@
           transition-duration: 0.01ms !important;
         }
       }
+      :root {
+        --ink: #38262d;
+        --ink-soft: #624d4b;
+        --paper: #f7f0e5;
+        --paper-light: #fffaf1;
+        --rose: #bd746d;
+        --rose-dark: #713e45;
+        --gold: #d7b477;
+        --line: #dfd0bd;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 50% 0, #fffaf1 0, transparent 48%), #eee5da;
+        color: var(--ink);
+      }
+      main {
+        max-width: 1120px;
+        padding: 22px 30px 32px;
+      }
+      .sitebar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 2px 18px;
+        color: var(--ink-soft);
+        font:
+          700 10px/1.5 Arial,
+          sans-serif;
+        letter-spacing: 2px;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .wordmark-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border: 1px solid #aa8777;
+        border-radius: 50%;
+        font:
+          italic 18px Georgia,
+          serif;
+        letter-spacing: 0;
+      }
+      .sitebar-note {
+        color: #705e53;
+        text-align: right;
+      }
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 20px;
+        min-height: 470px;
+        padding: clamp(32px, 6vw, 72px);
+        overflow: hidden;
+        border: 1px solid #4b3740;
+        border-radius: 8px;
+        background:
+          radial-gradient(
+            ellipse at 76% 48%,
+            rgb(143 89 83 / 36%),
+            transparent 42%
+          ),
+          linear-gradient(125deg, #34242d, #49313a 68%, #513940);
+        color: var(--paper-light);
+        box-shadow: 0 24px 55px rgb(56 38 45 / 16%);
+      }
+      .hero::before,
+      .hero::after {
+        position: absolute;
+        content: "";
+        pointer-events: none;
+      }
+      .hero::before {
+        inset: 14px;
+        border: 1px solid rgb(215 180 119 / 23%);
+        border-radius: 3px;
+      }
+      .hero::after {
+        right: 35%;
+        bottom: -180px;
+        width: 340px;
+        height: 340px;
+        border: 1px solid rgb(215 180 119 / 14%);
+        border-radius: 50%;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 3;
+        max-width: 510px;
+      }
+      .hero-meta,
+      .hero-actions,
+      .hero-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .hero .kicker {
+        color: #e5c994;
+      }
+      .hero-index,
+      .hero-caption {
+        color: #d9cbb9;
+        font:
+          700 10px/1.5 Arial,
+          sans-serif;
+        letter-spacing: 2px;
+      }
+      .hero h1 {
+        margin: 35px 0 20px;
+        font-size: clamp(44px, 6.6vw, 76px);
+        letter-spacing: -2.5px;
+        line-height: 0.99;
+      }
+      .hero h1 em {
+        color: #e9bd9e;
+        font-weight: 400;
+      }
+      .hero-description {
+        max-width: 360px;
+        margin: 0 0 30px;
+        color: #e0d4c7;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+      .hero .primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        margin: 0;
+        padding: 14px 19px;
+        border: 1px solid #ecd6bd;
+        border-radius: 3px;
+        background: var(--paper-light);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .hero .primary:hover {
+        background: #f1dfca;
+        color: var(--ink);
+      }
+      .hero .primary span {
+        color: var(--rose-dark);
+        font-size: 18px;
+      }
+      .hero-caption {
+        justify-content: flex-start;
+        max-width: 160px;
+        letter-spacing: 1.4px;
+      }
+      .hero-caption span + span {
+        padding-left: 14px;
+        border-left: 1px solid rgb(255 250 241 / 35%);
+      }
+      .hero-art {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        min-height: 340px;
+        place-items: center;
+      }
+      .hero-art::before {
+        position: absolute;
+        width: min(340px, 90%);
+        aspect-ratio: 1;
+        border: 1px solid rgb(215 180 119 / 36%);
+        border-radius: 50%;
+        content: "";
+      }
+      .hero-art::after {
+        position: absolute;
+        width: min(290px, 78%);
+        aspect-ratio: 1;
+        border: 1px dashed rgb(215 180 119 / 38%);
+        border-radius: 50%;
+        content: "";
+      }
+      .letter-scene {
+        position: relative;
+        width: min(350px, 94%);
+        height: 280px;
+        transform: rotate(3deg);
+      }
+      .paper-note {
+        position: absolute;
+        top: 0;
+        left: 17%;
+        z-index: 1;
+        width: 67%;
+        min-height: 210px;
+        padding: 28px 24px;
+        transform: rotate(-7deg);
+        background:
+          repeating-linear-gradient(transparent 0 27px, #e8ddce 28px 29px),
+          var(--paper-light);
+        box-shadow: 0 14px 28px rgb(22 11 18 / 25%);
+        color: var(--ink-soft);
+      }
+      .paper-note small,
+      .paper-note strong {
+        display: block;
+      }
+      .paper-note small {
+        font:
+          700 8px/1.5 Arial,
+          sans-serif;
+        letter-spacing: 1.4px;
+      }
+      .paper-note strong {
+        margin-top: 21px;
+        color: var(--rose-dark);
+        font:
+          italic 31px/1.05 Georgia,
+          serif;
+      }
+      .paper-note strong em {
+        color: #a27b56;
+        font-weight: 400;
+      }
+      .envelope-art {
+        position: absolute;
+        right: 5%;
+        bottom: 4px;
+        left: 5%;
+        z-index: 2;
+        height: 132px;
+        overflow: hidden;
+        border: 1px solid #d5a28b;
+        border-radius: 3px;
+        background: #bb7169;
+        box-shadow: 0 20px 35px rgb(22 11 18 / 32%);
+      }
+      .envelope-art::before,
+      .envelope-art::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+      }
+      .envelope-art::before {
+        background: #d58e7e;
+        clip-path: polygon(0 0, 50% 58%, 100% 0);
+      }
+      .envelope-art::after {
+        background: rgb(125 57 60 / 45%);
+        clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+      }
+      .seal {
+        position: absolute;
+        top: 51%;
+        left: 50%;
+        z-index: 1;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        transform: translate(-50%, -50%);
+        place-items: center;
+        border: 2px solid #eccb91;
+        border-radius: 50%;
+        background: #713e45;
+        color: #f5dfb6;
+        font-size: 22px;
+      }
+      .postmark {
+        position: absolute;
+        top: 25px;
+        right: 1%;
+        z-index: 3;
+        display: grid;
+        width: 54px;
+        height: 54px;
+        transform: rotate(10deg);
+        place-items: center;
+        border: 1px solid #d7b477;
+        border-radius: 50%;
+        color: #f1d7a8;
+        font:
+          700 9px/1.3 Arial,
+          sans-serif;
+        letter-spacing: 1px;
+        text-align: center;
+      }
+      .art-caption {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        color: #e3cda9;
+        font:
+          700 8px/1.5 Arial,
+          sans-serif;
+        letter-spacing: 2px;
+        text-align: center;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 54px 1fr minmax(150px, 240px);
+        align-items: center;
+        gap: 18px;
+        max-width: none;
+        margin: 76px 0 28px;
+        text-align: left;
+      }
+      .section-count {
+        align-self: start;
+        padding-top: 5px;
+        color: var(--rose-dark);
+        font:
+          italic 26px Georgia,
+          serif;
+      }
+      .intro h2,
+      .panel h2,
+      .future h2 {
+        margin: 8px 0 0;
+        font-size: clamp(27px, 3.4vw, 38px);
+        font-weight: 400;
+        line-height: 1.15;
+      }
+      .intro p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .rose {
+        color: var(--rose-dark);
+      }
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .env {
+        position: relative;
+        min-height: 205px;
+        padding: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--paper-light);
+        box-shadow: 0 5px 14px rgb(56 38 45 / 4%);
+      }
+      .env::after {
+        position: absolute;
+        right: 18px;
+        bottom: 16px;
+        width: 9px;
+        height: 9px;
+        border-top: 1.5px solid #a56d62;
+        border-right: 1.5px solid #a56d62;
+        pointer-events: none;
+        content: "";
+        transition: transform 160ms ease;
+      }
+      .env:hover {
+        transform: translateY(-4px);
+        border-color: #b98f7c;
+        box-shadow: 0 14px 28px rgb(56 38 45 / 11%);
+      }
+      .env:hover::after {
+        transform: translate(2px, -2px);
+      }
+      .env .emoji {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin: 0 0 18px;
+        place-items: center;
+        border: 1px solid #e2cfc0;
+        border-radius: 50%;
+        background: #f6e8df;
+        font-size: 21px;
+      }
+      .env:nth-child(3n + 2) .emoji {
+        border-color: #e3d6b7;
+        background: #f5efd9;
+      }
+      .env:nth-child(3n) .emoji {
+        border-color: #d6d6c6;
+        background: #e9ebe1;
+      }
+      .env b {
+        display: block;
+        max-width: calc(100% - 18px);
+        color: var(--ink);
+        font:
+          400 20px/1.25 Georgia,
+          serif;
+      }
+      .env small {
+        max-width: calc(100% - 18px);
+        margin-top: 9px;
+        color: var(--ink-soft);
+        font-size: 12px;
+      }
+      #letterview {
+        margin-top: 34px;
+      }
+      .letter {
+        max-width: 760px;
+        margin: 12px auto 0;
+        padding: clamp(26px, 6vw, 54px);
+        border-color: #e3d5c2;
+        border-radius: 5px;
+        background:
+          repeating-linear-gradient(transparent 0 35px, #e9dfd1 36px 37px),
+          var(--paper-light);
+        box-shadow: 0 12px 30px rgb(56 38 45 / 7%);
+      }
+      .letter h2 {
+        margin-top: 16px;
+        color: var(--rose-dark);
+        font-size: clamp(26px, 4vw, 34px);
+      }
+      .close {
+        color: var(--rose-dark);
+      }
+      .panel {
+        display: grid;
+        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+        align-items: start;
+        column-gap: clamp(24px, 5vw, 62px);
+        row-gap: 22px;
+        margin-top: 74px;
+        padding: clamp(26px, 5vw, 54px);
+        border: 1px solid #dbcabb;
+        border-radius: 5px;
+        background: #e9ded1;
+      }
+      .memory-copy {
+        grid-column: 1;
+      }
+      .memory-copy p {
+        max-width: 310px;
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      .memories {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .memory {
+        min-height: 130px;
+        padding: 22px 16px;
+        border: 1px solid #e0d1bf;
+        border-radius: 4px;
+        background: var(--paper-light);
+        color: var(--ink);
+        text-align: left;
+      }
+      .memory .emoji {
+        margin-bottom: 20px;
+        color: var(--rose-dark);
+        text-align: left;
+      }
+      .memory small {
+        color: var(--ink);
+        font:
+          15px/1.5 Georgia,
+          serif;
+      }
+      .memory-form {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 0;
+      }
+      .memory-form label {
+        color: var(--ink);
+        font-size: 14px;
+      }
+      textarea {
+        border-color: #b59c89;
+        border-radius: 3px;
+        background: var(--paper-light);
+      }
+      .memory-form .primary {
+        border-radius: 3px;
+        background: var(--rose-dark);
+      }
+      .memory-form .primary:hover {
+        background: #512e35;
+      }
+      .future {
+        position: relative;
+        margin-top: 30px;
+        padding: clamp(42px, 8vw, 82px) 25px;
+        overflow: hidden;
+        border: 1px solid #4b3740;
+        border-radius: 5px;
+        background:
+          radial-gradient(
+            ellipse at 50% 120%,
+            rgb(189 116 109 / 30%),
+            transparent 55%
+          ),
+          var(--ink);
+        color: var(--paper-light);
+        box-shadow: 0 18px 38px rgb(56 38 45 / 12%);
+      }
+      .future > div:first-child {
+        color: var(--gold);
+      }
+      .future .kicker {
+        margin-top: 14px;
+        color: #e5c994;
+      }
+      .future h2 {
+        max-width: 680px;
+        margin: 16px auto;
+        font-size: clamp(32px, 5vw, 54px);
+      }
+      .future p {
+        max-width: 600px;
+        margin: 18px auto;
+        color: #e0d4c7;
+        line-height: 1.85;
+      }
+      .future > div:last-child {
+        color: #e9bd9e;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 2px 8px;
+        color: #705e53;
+        font-size: 12px;
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 14px 16px 24px;
+        }
+        .hero {
+          grid-template-columns: 1fr 0.8fr;
+          gap: 10px;
+          min-height: 400px;
+          padding: 34px;
+        }
+        .hero-art {
+          min-height: 290px;
+        }
+        .intro {
+          grid-template-columns: 42px 1fr;
+        }
+        .intro p {
+          grid-column: 2;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .panel {
+          grid-template-columns: 1fr 1.2fr;
+          column-gap: 24px;
+        }
+      }
+      @media (max-width: 680px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-art {
+          min-height: 320px;
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 560px) {
+        main {
+          padding: 10px 12px 20px;
+        }
+        .sitebar {
+          padding-bottom: 12px;
+          font-size: 8px;
+          letter-spacing: 1.2px;
+        }
+        .wordmark {
+          gap: 6px;
+        }
+        .wordmark-mark {
+          width: 27px;
+          height: 27px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 0;
+          padding: 35px 26px 26px;
+        }
+        .hero::before {
+          inset: 9px;
+        }
+        .hero h1 {
+          margin: 24px 0 14px;
+          font-size: clamp(43px, 11vw, 58px);
+        }
+        .hero-description {
+          margin-bottom: 22px;
+          font-size: 15px;
+        }
+        .hero-caption {
+          display: none;
+        }
+        .hero-art {
+          min-height: 265px;
+          margin-top: 22px;
+        }
+        .letter-scene {
+          width: min(310px, 90%);
+          height: 230px;
+        }
+        .paper-note {
+          min-height: 175px;
+          padding: 23px 20px;
+        }
+        .paper-note strong {
+          margin-top: 15px;
+          font-size: 26px;
+        }
+        .envelope-art {
+          height: 125px;
+        }
+        .hero-art::before {
+          width: 260px;
+        }
+        .hero-art::after {
+          width: 220px;
+        }
+        .intro {
+          gap: 12px;
+          margin-top: 54px;
+        }
+        .intro h2,
+        .panel h2 {
+          font-size: 29px;
+        }
+        .grid {
+          gap: 10px;
+        }
+        .env {
+          min-height: 185px;
+          padding: 16px;
+        }
+        .env b {
+          font-size: 18px;
+        }
+        .panel {
+          grid-template-columns: 1fr;
+          margin-top: 54px;
+          padding: 24px 20px;
+        }
+        .memory-copy,
+        .memories,
+        .memory-form {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .memory-copy p {
+          margin-bottom: 0;
+        }
+        .memory-form {
+          margin-top: 6px;
+        }
+        .future {
+          padding: 44px 22px;
+        }
+        footer {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+      @media (max-width: 360px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-meta {
+          gap: 8px;
+        }
+      }
     </style>
   </head>
   <body>
     <main>
-      <section class="hero">
-        <div class="kicker">A DIGITAL KEEPSAKE</div>
-        <div class="icon">✉️</div>
-        <h1>Two Years,<br />Countless Letters</h1>
-        <p><i>For the person I continue to choose.</i></p>
-        <div class="kicker">✦ OUR SECOND ANNIVERSARY ✦</div>
-        <button
-          class="primary"
-          id="begin"
-          type="button"
-          aria-controls="inside"
-          aria-expanded="false"
-        >
-          Open our little world ♡
-        </button>
+      <header class="sitebar">
+        <a class="wordmark" href="#top">
+          <span class="wordmark-mark" aria-hidden="true">♡</span>
+          <span>A KEEPSAKE IN SIX LETTERS</span>
+        </a>
+        <span class="sitebar-note">ANNIVERSARY EDITION · VOL. 02</span>
+      </header>
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <div class="kicker">A DIGITAL KEEPSAKE</div>
+            <span class="hero-index">02 / ∞</span>
+          </div>
+          <h1>Two Years,<br /><em>Countless Letters</em></h1>
+          <p class="hero-description">
+            For the person I continue to choose, in every ordinary and
+            extraordinary moment.
+          </p>
+          <div class="hero-actions">
+            <button
+              class="primary"
+              id="begin"
+              type="button"
+              aria-controls="inside"
+              aria-expanded="false"
+            >
+              Open our little world <span aria-hidden="true">↘</span>
+            </button>
+            <div class="hero-caption">
+              <span>02 YEARS</span>
+              <span>STILL CHOOSING YOU</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="letter-scene">
+            <div class="paper-note">
+              <small>TO MY FAVORITE PERSON</small>
+              <strong>two years<br /><em>&amp; counting</em></strong>
+              <small>OPEN WHEN YOU NEED A REMINDER</small>
+            </div>
+            <div class="envelope-art">
+              <span class="seal">♡</span>
+            </div>
+            <div class="postmark">MADE<br />WITH LOVE</div>
+          </div>
+          <div class="art-caption">A LITTLE PAPER, A LOT OF HEART</div>
+        </div>
       </section>
       <section id="inside" hidden>
         <div class="intro">
-          <div class="kicker rose">A LITTLE SOMETHING FOR YOU</div>
-          <h2><i>Every envelope holds a piece of my heart.</i></h2>
-          <p>Take your time. Each letter is meant for you.</p>
+          <span class="section-count" aria-hidden="true">01</span>
+          <div>
+            <div class="kicker rose">A LITTLE SOMETHING FOR YOU</div>
+            <h2><i>Every envelope holds a piece of my heart.</i></h2>
+          </div>
+          <p>
+            Six notes for every version of us. Choose one and take your time.
+          </p>
         </div>
         <div class="grid" id="envelopes" aria-label="Anniversary letters"></div>
         <section id="letterview" aria-labelledby="lettertitle" hidden>
@@ -277,8 +1000,14 @@
           </article>
         </section>
         <section class="panel">
-          <div class="kicker rose">A PLACE FOR OUR MEMORIES</div>
-          <h2><i>Our favorite moments</i></h2>
+          <div class="memory-copy">
+            <div class="kicker rose">02 / THE SCRAPBOOK</div>
+            <h2><i>Our favorite moments</i></h2>
+            <p>
+              The little scenes that stay with us long after the day is done.
+              Add one to keep it close.
+            </p>
+          </div>
           <div class="memories" id="memories">
             <div class="memory">
               <span class="emoji" aria-hidden="true">📷</span>
@@ -304,7 +1033,7 @@
         </section>
         <section class="future">
           <div style="font-size: 30px">∞</div>
-          <div class="kicker">BEYOND TWO YEARS</div>
+          <div class="kicker">03 / STILL WRITING</div>
           <h2><i>There is still so much life to live with you.</i></h2>
           <p>
             Two years have given us memories, lessons, and reasons to keep
