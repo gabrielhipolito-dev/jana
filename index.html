@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Years, Countless Letters</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f2eb;color:#59483e;font-family:Georgia,serif}
+main{max-width:760px;margin:auto;padding:22px}.hero{background:linear-gradient(145deg,#ead8ca,#f5eade);text-align:center;padding:55px 22px;border-radius:22px}
+.kicker{font:10px Arial;letter-spacing:3px}.hero .icon{font-size:48px}.hero h1{font-size:clamp(34px,8vw,54px);font-weight:400;font-style:italic;margin:20px 0}
+button{cursor:pointer;font:inherit}.primary{background:#896966;color:white;border:0;border-radius:30px;padding:14px 25px;margin-top:15px}
+#inside{display:none}.intro{text-align:center;margin:38px 0 20px}.rose{color:#a66e70}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.env{background:#ead7c8;border:1px solid #d4b9a5;color:#684e4a;border-radius:12px;padding:18px;text-align:left;min-height:125px}
+.env .emoji{font-size:26px;display:block;margin-bottom:9px}.env small{display:block;margin-top:8px;line-height:1.4}
+#letterview{display:none;margin-top:25px}.letter{background:#f7eee2;border:1px solid #e2d2c0;border-radius:12px;padding:25px;line-height:1.85;white-space:pre-line}
+.letter h2{font-size:27px;font-weight:400;font-style:italic}.close{float:right;background:none;border:0;text-decoration:underline;color:#684e4a}
+.panel{border:1px solid #dfd1c3;border-radius:18px;padding:22px;margin-top:25px}.memories{display:grid;grid-template-columns:1fr 1fr;gap:10px}.memory{background:#eee5db;padding:25px 10px;text-align:center;border-radius:12px}
+textarea{width:100%;padding:12px;border:1px solid #d4b9a5;border-radius:9px;background:#fffaf5;color:#59483e;font:15px Georgia}
+.future{text-align:center;background:linear-gradient(145deg,#ead8ca,#f5eade);padding:30px 22px;border-radius:18px;margin-top:25px;line-height:1.7}
+footer{text-align:center;color:#927e72;font-size:12px;padding:25px}
+@media(max-width:420px){main{padding:14px}.env{padding:14px}.letter{padding:19px}}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<div class="kicker">A DIGITAL KEEPSAKE</div><div class="icon">✉️</div>
+<h1>Two Years,<br>Countless Letters</h1>
+<p><i>For the person I continue to choose.</i></p>
+<div class="kicker">✦ OUR SECOND ANNIVERSARY ✦</div>
+<button class="primary" id="begin">Open our little world ♡</button>
+</section>
+<section id="inside">
+<div class="intro"><div class="kicker rose">A LITTLE SOMETHING FOR YOU</div><h2><i>Every envelope holds a piece of my heart.</i></h2><p>Take your time. Each letter is meant for you.</p></div>
+<div class="grid" id="envelopes"></div>
+<section id="letterview"><button class="close" id="close">Close ✕</button><div class="kicker rose" id="label">A LETTER FOR YOU</div><article class="letter"><div style="font-size:25px">♡</div><h2 id="lettertitle"></h2><div id="letterbody"></div><p><i>Always yours,<br>Your person ♡</i></p></article></section>
+<section class="panel"><div class="kicker rose">A PLACE FOR OUR MEMORIES</div><h2><i>Our favorite moments</i></h2><p>Add a little caption for a memory you never want to forget.</p><div class="memories"><div class="memory">📷<br><small>Our first memories</small></div><div class="memory">🌻<br><small>Our happiest days</small></div></div><p><textarea rows="3" placeholder="One moment I'll always remember..."></textarea></p></section>
+<section class="future"><div style="font-size:30px">∞</div><div class="kicker">BEYOND TWO YEARS</div><h2><i>There is still so much life to live with you.</i></h2><p>Two years have given us memories, lessons, and reasons to keep growing. I hope this is only the beginning of all the chapters we have yet to write.</p><div style="font-size:25px">♡</div></section>
+</section><footer>Made with love, for my favorite person.</footer>
+</main>
+<script>
+const letters=[
+["Where our story brought us",`Two years ago, we began something neither of us could fully understand yet. We were two people learning each other, discovering the little things, and slowly making a place for one another in our lives.
+
+I never knew exactly what these two years would look like. I only knew that meeting you would become one of the most meaningful parts of my life. And now, looking back, I wouldn't trade the story that brought us here.
+
+Thank you for being part of my days, my plans, and even the ordinary moments that became special simply because you were there.`],
+["The things I admire in you",`Sometimes I wonder if you see yourself the way I see you. I hope you know how much I admire the person you are, even in moments when you don't feel like your best self.
+
+I admire the way you keep going, the way you handle things that aren't always easy, and the way you continue to become someone you can be proud of. You have a life and dreams of your own, and I want to be someone who celebrates every step you take.
+
+I don't just love having you beside me. I love seeing you become more of yourself.`],
+["Through it all",`This year taught us that love isn't always found in the easiest moments. There were days when understanding each other took more effort, when our differences became difficult, and when we had to learn things about ourselves that we might otherwise have ignored.
+
+But I think one of the most important things these two years have taught me is that a relationship is also built in the way we learn, adjust, listen, and take responsibility. We won't always get everything right, but I hope we never stop trying to understand one another.
+
+I'm grateful that our story is still being written, and that we still have room to grow.`],
+["Things I don't say enough",`Thank you for the little things that might seem ordinary to you. Thank you for the conversations, the updates about your day, the random stories, and the moments when you let me into your world.
+
+Thank you for allowing me to know different sides of you. The cheerful one, the quiet one, the tired one, the serious one, and the version of you that doesn't always have the words to explain how she feels.
+
+You don't have to make every day extraordinary for me to appreciate you. Your presence in my life already means so much.`],
+["A letter to our future",`I hope the next chapters bring us experiences we haven't even imagined yet. I want us to discover new places, celebrate little achievements, take pictures of ordinary days, and make stories that we'll laugh about years from now.
+
+I hope we become better at communicating, more patient with each other, and more intentional about the love we give. I hope we never become too busy to appreciate the person standing beside us.
+
+And when we look back at this version of ourselves someday, I hope we can say that we grew into people who loved each other with more understanding, courage, and care.`],
+["Two years and beyond",`Happy second anniversary, mahal.
+
+If I could give you something beyond this little collection of letters, it would be the chance to see yourself through my eyes, even just for a moment. Maybe then you would understand why you are someone I am so grateful to have met.
+
+I cannot promise that every chapter ahead will be easy. But I can promise to keep learning, to keep showing up, and to never treat the love we share as something I should take for granted.
+
+Thank you for being part of these two years. Thank you for the memories, the lessons, and the opportunity to keep building something meaningful together.
+
+Here's to everything we've been, everything we are, and everything we have yet to become.
+
+I love you. Happy two years. ♡`]
+];
+const labels=["The Beginning","What I See","Through It All","Little Things","Someday","My Final Letter"];
+const icons=["💌","🌷","🕊️","✨","🌙","❤️"];
+const grid=document.getElementById('envelopes');
+letters.forEach((l,i)=>{let b=document.createElement('button');b.className='env';b.innerHTML=`<span class="emoji">${icons[i]}</span><b>0${i+1} · ${labels[i]}</b><small>${["Where our story brought us","The things I admire in you","A letter about our journey","Things I don't say enough","A letter to our future","Two years and beyond"][i]}</small>`;b.onclick=()=>{document.getElementById('lettertitle').textContent=l[0];document.getElementById('letterbody').textContent=l[1];document.getElementById('label').textContent='LETTER 0'+(i+1);document.getElementById('letterview').style.display='block';document.getElementById('letterview').scrollIntoView({behavior:'smooth'});};grid.appendChild(b)});
+document.getElementById('begin').onclick=()=>{document.getElementById('inside').style.display='block';document.getElementById('inside').scrollIntoView({behavior:'smooth'});};
+document.getElementById('close').onclick=()=>document.getElementById('letterview').style.display='none';
+</script></body></html>
