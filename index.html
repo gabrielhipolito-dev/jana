@@ -10,24 +10,28 @@
       }
       body {
         margin: 0;
-        background: #f8f2eb;
+        background:
+          radial-gradient(ellipse at top, #fffaf5 0, transparent 62%),
+          #f8f2eb;
         color: #59483e;
         font-family: Georgia, serif;
       }
       main {
-        max-width: 760px;
+        max-width: 820px;
         margin: auto;
-        padding: 22px;
+        padding: 28px 22px;
       }
       .hero {
         background: linear-gradient(145deg, #ead8ca, #f5eade);
         text-align: center;
-        padding: 55px 22px;
+        padding: clamp(42px, 8vw, 68px) 22px;
         border-radius: 22px;
+        box-shadow: 0 12px 35px rgb(89 72 62 / 8%);
       }
       .kicker {
-        font: 10px Arial;
+        font: 700 10px Arial, sans-serif;
         letter-spacing: 3px;
+        line-height: 1.6;
       }
       .hero .icon {
         font-size: 48px;
@@ -36,48 +40,70 @@
         font-size: clamp(34px, 8vw, 54px);
         font-weight: 400;
         font-style: italic;
-        margin: 20px 0;
+        line-height: 1.1;
+        margin: 18px 0;
       }
       button {
         cursor: pointer;
         font: inherit;
       }
       .primary {
-        background: #896966;
+        background: #765653;
         color: white;
         border: 0;
         border-radius: 30px;
         padding: 14px 25px;
         margin-top: 15px;
+        transition:
+          background-color 160ms ease,
+          transform 160ms ease;
       }
-      #inside {
+      .primary:hover {
+        background: #634643;
+        transform: translateY(-1px);
+      }
+      #inside[hidden],
+      #letterview[hidden] {
         display: none;
       }
       .intro {
         text-align: center;
-        margin: 38px 0 20px;
+        max-width: 620px;
+        margin: 48px auto 26px;
       }
       .rose {
-        color: #a66e70;
+        color: #765054;
       }
       .grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 14px;
       }
       .env {
         background: #ead7c8;
         border: 1px solid #d4b9a5;
         color: #684e4a;
-        border-radius: 12px;
+        border-radius: 16px;
         padding: 18px;
         text-align: left;
         min-height: 125px;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          border-color 160ms ease;
+      }
+      .env:hover {
+        transform: translateY(-2px);
+        border-color: #b98f7c;
+        box-shadow: 0 8px 20px rgb(89 72 62 / 10%);
       }
       .env .emoji {
         font-size: 26px;
         display: block;
         margin-bottom: 9px;
+      }
+      .env b {
+        line-height: 1.5;
       }
       .env small {
         display: block;
@@ -85,21 +111,23 @@
         line-height: 1.4;
       }
       #letterview {
-        display: none;
         margin-top: 25px;
+        scroll-margin-top: 20px;
       }
       .letter {
         background: #f7eee2;
         border: 1px solid #e2d2c0;
-        border-radius: 12px;
+        border-radius: 16px;
         padding: 25px;
         line-height: 1.85;
         white-space: pre-line;
+        box-shadow: 0 8px 24px rgb(89 72 62 / 6%);
       }
       .letter h2 {
         font-size: 27px;
         font-weight: 400;
         font-style: italic;
+        scroll-margin-top: 20px;
       }
       .close {
         float: right;
@@ -111,52 +139,99 @@
       .panel {
         border: 1px solid #dfd1c3;
         border-radius: 18px;
-        padding: 22px;
-        margin-top: 25px;
+        padding: clamp(20px, 4vw, 30px);
+        margin-top: 30px;
+        background: rgb(255 250 245 / 55%);
       }
       .memories {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
       }
       .memory {
         background: #eee5db;
-        padding: 25px 10px;
+        padding: 20px 14px;
         text-align: center;
-        border-radius: 12px;
+        border: 1px solid #e2d6ca;
+        border-radius: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .memory .emoji {
+        display: block;
+        font-size: 25px;
+        margin-bottom: 6px;
+      }
+      .memory small {
+        color: #59483e;
+      }
+      .memory-form {
+        margin-top: 20px;
+      }
+      .memory-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+      .memory-form button {
+        margin-top: 10px;
       }
       textarea {
         width: 100%;
         padding: 12px;
-        border: 1px solid #d4b9a5;
-        border-radius: 9px;
+        border: 1px solid #b99c88;
+        border-radius: 10px;
         background: #fffaf5;
         color: #59483e;
-        font: 15px Georgia;
+        font: 15px/1.5 Georgia, serif;
+        resize: vertical;
+      }
+      .memory-status {
+        min-height: 1.5em;
+        margin: 10px 0 0;
+        color: #59483e;
       }
       .future {
         text-align: center;
         background: linear-gradient(145deg, #ead8ca, #f5eade);
-        padding: 30px 22px;
-        border-radius: 18px;
-        margin-top: 25px;
+        padding: clamp(26px, 5vw, 42px) 22px;
+        border-radius: 22px;
+        margin-top: 30px;
         line-height: 1.7;
+        box-shadow: 0 10px 28px rgb(89 72 62 / 6%);
       }
       footer {
         text-align: center;
-        color: #927e72;
+        color: #705e53;
         font-size: 12px;
         padding: 25px;
       }
-      @media (max-width: 420px) {
+      :focus-visible {
+        outline: 3px solid #765054;
+        outline-offset: 3px;
+      }
+      @media (max-width: 520px) {
         main {
-          padding: 14px;
+          padding: 16px 14px;
         }
         .env {
           padding: 14px;
         }
         .letter {
           padding: 19px;
+        }
+      }
+      @media (max-width: 360px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
@@ -169,21 +244,29 @@
         <h1>Two Years,<br />Countless Letters</h1>
         <p><i>For the person I continue to choose.</i></p>
         <div class="kicker">✦ OUR SECOND ANNIVERSARY ✦</div>
-        <button class="primary" id="begin">Open our little world ♡</button>
+        <button
+          class="primary"
+          id="begin"
+          type="button"
+          aria-controls="inside"
+          aria-expanded="false"
+        >
+          Open our little world ♡
+        </button>
       </section>
-      <section id="inside">
+      <section id="inside" hidden>
         <div class="intro">
           <div class="kicker rose">A LITTLE SOMETHING FOR YOU</div>
           <h2><i>Every envelope holds a piece of my heart.</i></h2>
           <p>Take your time. Each letter is meant for you.</p>
         </div>
-        <div class="grid" id="envelopes"></div>
-        <section id="letterview">
-          <button class="close" id="close">Close ✕</button>
+        <div class="grid" id="envelopes" aria-label="Anniversary letters"></div>
+        <section id="letterview" aria-labelledby="lettertitle" hidden>
+          <button class="close" id="close" type="button">Close ✕</button>
           <div class="kicker rose" id="label">A LETTER FOR YOU</div>
           <article class="letter">
             <div style="font-size: 25px">♡</div>
-            <h2 id="lettertitle"></h2>
+            <h2 id="lettertitle" tabindex="-1"></h2>
             <div id="letterbody"></div>
             <p>
               <i>Always yours,<br />Your lifetime baby ♡</i>
@@ -193,17 +276,28 @@
         <section class="panel">
           <div class="kicker rose">A PLACE FOR OUR MEMORIES</div>
           <h2><i>Our favorite moments</i></h2>
-         
-          <div class="memories">
-            <div class="memory">📷<br /><small>Our first memories</small></div>
-            <div class="memory">🌻<br /><small>Our happiest days</small></div>
+          <div class="memories" id="memories">
+            <div class="memory">
+              <span class="emoji" aria-hidden="true">📷</span>
+              <small>Our first memories</small>
+            </div>
+            <div class="memory">
+              <span class="emoji" aria-hidden="true">🌻</span>
+              <small>Our happiest days</small>
+            </div>
           </div>
-          <p>
+          <form class="memory-form" id="memoryform">
+            <label for="memorycaption">Add a moment to remember</label>
             <textarea
+              id="memorycaption"
               rows="3"
+              maxlength="280"
+              required
               placeholder="One moment I'll always remember..."
             ></textarea>
-          </p>
+            <button class="primary" type="submit">Save this memory</button>
+            <p class="memory-status" id="memorystatus" role="status"></p>
+          </form>
         </section>
         <section class="future">
           <div style="font-size: 30px">∞</div>
@@ -221,49 +315,67 @@
     </main>
     <script>
       const letters = [
-        [
-          "Where our story brought us",
-          `Two years ago, we began something neither of us could fully understand yet. We were two people learning each other, discovering the little things, and slowly making a place for one another in our lives.
+        {
+          title: "Where our story brought us",
+          label: "The Beginning",
+          icon: "💌",
+          preview: "Where our story brought us",
+          body: `Two years ago, we began something neither of us could fully understand yet. We were two people learning each other, discovering the little things, and slowly making a place for one another in our lives.
 
 I never knew exactly what these two years would look like. I only knew that meeting you would become one of the most meaningful parts of my life. And now, looking back, I wouldn't trade the story that brought us here.
 
 Thank you for being part of my days, my plans, and even the ordinary moments that became special simply because you were there.`,
-        ],
-        [
-          "The things I admire in you",
-          `Sometimes I wonder if you see yourself the way I see you. I hope you know how much I admire the person you are, even in moments when you don't feel like your best self.
+        },
+        {
+          title: "The things I admire in you",
+          label: "What I See",
+          icon: "🌷",
+          preview: "The things I admire in you",
+          body: `Sometimes I wonder if you see yourself the way I see you. I hope you know how much I admire the person you are, even in moments when you don't feel like your best self.
 
 I admire the way you keep going, the way you handle things that aren't always easy, and the way you continue to become someone you can be proud of. You have a life and dreams of your own, and I want to be someone who celebrates every step you take.
 
 I don't just love having you beside me. I love seeing you become more of yourself.`,
-        ],
-        [
-          "Through it all",
-          `This year taught us that love isn't always found in the easiest moments. There were days when understanding each other took more effort, when our differences became difficult, and when we had to learn things about ourselves that we might otherwise have ignored.
+        },
+        {
+          title: "Through it all",
+          label: "Through It All",
+          icon: "🕊️",
+          preview: "A letter about our journey",
+          body: `This year taught us that love isn't always found in the easiest moments. There were days when understanding each other took more effort, when our differences became difficult, and when we had to learn things about ourselves that we might otherwise have ignored.
 
 But I think one of the most important things these two years have taught me is that a relationship is also built in the way we learn, adjust, listen, and take responsibility. We won't always get everything right, but I hope we never stop trying to understand one another.
 
 I'm grateful that our story is still being written, and that we still have room to grow.`,
-        ],
-        [
-          "Things I don't say enough",
-          `Thank you for the little things that might seem ordinary to you. Thank you for the conversations, the updates about your day, the random stories, and the moments when you let me into your world.
+        },
+        {
+          title: "Things I don't say enough",
+          label: "Little Things",
+          icon: "✨",
+          preview: "Things I don't say enough",
+          body: `Thank you for the little things that might seem ordinary to you. Thank you for the conversations, the updates about your day, the random stories, and the moments when you let me into your world.
 
 Thank you for allowing me to know different sides of you. The cheerful one, the quiet one, the tired one, the serious one, and the version of you that doesn't always have the words to explain how she feels.
 
 You don't have to make every day extraordinary for me to appreciate you. Your presence in my life already means so much.`,
-        ],
-        [
-          "A letter to our future",
-          `I hope the next chapters bring us experiences we haven't even imagined yet. I want us to discover new places, celebrate little achievements, take pictures of ordinary days, and make stories that we'll laugh about years from now.
+        },
+        {
+          title: "A letter to our future",
+          label: "Someday",
+          icon: "🌙",
+          preview: "A letter to our future",
+          body: `I hope the next chapters bring us experiences we haven't even imagined yet. I want us to discover new places, celebrate little achievements, take pictures of ordinary days, and make stories that we'll laugh about years from now.
 
 I hope we become better at communicating, more patient with each other, and more intentional about the love we give. I hope we never become too busy to appreciate the person standing beside us.
 
 And when we look back at this version of ourselves someday, I hope we can say that we grew into people who loved each other with more understanding, courage, and care.`,
-        ],
-        [
-          "Two years and beyond",
-          `Happy second anniversary, mahal.
+        },
+        {
+          title: "Two years and beyond",
+          label: "My Final Letter",
+          icon: "❤️",
+          preview: "Two years and beyond",
+          body: `Happy second anniversary, mahal.
 
 If I could give you something beyond this little collection of letters, it would be the chance to see yourself through my eyes, even just for a moment. Maybe then you would understand why you are someone I am so grateful to have met.
 
@@ -274,41 +386,139 @@ Thank you for being part of these two years. Thank you for the memories, the les
 Here's to everything we've been, everything we are, and everything we have yet to become.
 
 I love you, wifey. Happy two years. ♡`,
-        ],
+        },
       ];
-      const labels = [
-        "The Beginning",
-        "What I See",
-        "Through It All",
-        "Little Things",
-        "Someday",
-        "My Final Letter",
-      ];
-      const icons = ["💌", "🌷", "🕊️", "✨", "🌙", "❤️"];
       const grid = document.getElementById("envelopes");
-      letters.forEach((l, i) => {
-        let b = document.createElement("button");
-        b.className = "env";
-        b.innerHTML = `<span class="emoji">${icons[i]}</span><b>0${i + 1} · ${labels[i]}</b><small>${["Where our story brought us", "The things I admire in you", "A letter about our journey", "Things I don't say enough", "A letter to our future", "Two years and beyond"][i]}</small>`;
-        b.onclick = () => {
-          document.getElementById("lettertitle").textContent = l[0];
-          document.getElementById("letterbody").textContent = l[1];
-          document.getElementById("label").textContent = "LETTER 0" + (i + 1);
-          document.getElementById("letterview").style.display = "block";
-          document
-            .getElementById("letterview")
-            .scrollIntoView({ behavior: "smooth" });
-        };
-        grid.appendChild(b);
+      const letterView = document.getElementById("letterview");
+      const letterTitle = document.getElementById("lettertitle");
+      const letterBody = document.getElementById("letterbody");
+      const letterLabel = document.getElementById("label");
+      const closeButton = document.getElementById("close");
+      let activeEnvelope = null;
+
+      function openLetter(letter, index, envelope) {
+        letterTitle.textContent = letter.title;
+        letterBody.textContent = letter.body;
+        letterLabel.textContent = `LETTER 0${index + 1} · ${letter.label}`;
+        letterView.hidden = false;
+        activeEnvelope = envelope;
+        letterTitle.focus({ preventScroll: true });
+        letterView.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+      }
+
+      function closeLetter() {
+        letterView.hidden = true;
+        if (activeEnvelope) {
+          activeEnvelope.focus();
+          activeEnvelope = null;
+        }
+      }
+
+      letters.forEach((letter, index) => {
+        const envelope = document.createElement("button");
+        envelope.type = "button";
+        envelope.className = "env";
+        envelope.setAttribute("aria-controls", "letterview");
+        const icon = document.createElement("span");
+        icon.className = "emoji";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = letter.icon;
+        const title = document.createElement("b");
+        title.textContent = `0${index + 1} · ${letter.label}`;
+        const preview = document.createElement("small");
+        preview.textContent = letter.preview;
+        envelope.append(icon, title, preview);
+        envelope.addEventListener("click", () =>
+          openLetter(letter, index, envelope),
+        );
+        grid.appendChild(envelope);
       });
-      document.getElementById("begin").onclick = () => {
-        document.getElementById("inside").style.display = "block";
-        document
-          .getElementById("inside")
-          .scrollIntoView({ behavior: "smooth" });
-      };
-      document.getElementById("close").onclick = () =>
-        (document.getElementById("letterview").style.display = "none");
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+      document.getElementById("begin").addEventListener("click", (event) => {
+        const inside = document.getElementById("inside");
+        inside.hidden = false;
+        event.currentTarget.setAttribute("aria-expanded", "true");
+        inside.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+      });
+      closeButton.addEventListener("click", closeLetter);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !letterView.hidden) {
+          closeLetter();
+        }
+      });
+
+      const memoryForm = document.getElementById("memoryform");
+      const memoryInput = document.getElementById("memorycaption");
+      const memoriesGrid = document.getElementById("memories");
+      const memoryStatus = document.getElementById("memorystatus");
+      const memoryStorageKey = "jana-saved-memories";
+      let savedMemories = [];
+
+      function renderMemory(caption) {
+        const card = document.createElement("div");
+        card.className = "memory";
+        const icon = document.createElement("span");
+        icon.className = "emoji";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "♡";
+        const text = document.createElement("small");
+        text.textContent = caption;
+        card.append(icon, text);
+        memoriesGrid.appendChild(card);
+      }
+
+      try {
+        const storedMemories = localStorage.getItem(memoryStorageKey);
+        if (storedMemories) {
+          const parsedMemories = JSON.parse(storedMemories);
+          if (
+            !Array.isArray(parsedMemories) ||
+            !parsedMemories.every(
+              (memory) => typeof memory === "string" && memory.trim(),
+            )
+          ) {
+            throw new Error("Saved memories have an invalid format.");
+          }
+          savedMemories = parsedMemories;
+          savedMemories.forEach(renderMemory);
+        }
+      } catch (error) {
+        memoryStatus.textContent =
+          "Saved memories could not be loaded from this browser.";
+      }
+
+      memoryInput.addEventListener("input", () =>
+        memoryInput.setCustomValidity(""),
+      );
+      memoryForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const caption = memoryInput.value.trim();
+        if (!caption) {
+          memoryInput.setCustomValidity("Please enter a memory before saving.");
+          memoryInput.reportValidity();
+          return;
+        }
+        memoryInput.setCustomValidity("");
+        const updatedMemories = [...savedMemories, caption];
+        try {
+          localStorage.setItem(
+            memoryStorageKey,
+            JSON.stringify(updatedMemories),
+          );
+        } catch (error) {
+          memoryStatus.textContent =
+            "This memory could not be saved. Check your browser storage settings and try again.";
+          return;
+        }
+        savedMemories = updatedMemories;
+        renderMemory(caption);
+        memoryInput.value = "";
+        memoryStatus.textContent = "Memory saved in this browser.";
+      });
     </script>
   </body>
 </html>
