@@ -641,11 +641,14 @@
       }
       .photo-gallery {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         align-items: start;
-        gap: 14px;
+        gap: clamp(12px, 1.5vw, 18px);
       }
-      .photo-card,
+      .photo-card {
+        min-width: 0;
+        margin: 0;
+      }
       .photo-empty {
         min-width: 0;
         margin: 0;
@@ -660,16 +663,7 @@
         aspect-ratio: 4 / 3;
         background: #e9ded1;
         object-fit: cover;
-      }
-      .photo-card figcaption {
-        overflow: hidden;
-        padding: 9px 12px;
-        color: var(--ink-soft);
-        font:
-          12px/1.5 Arial,
-          sans-serif;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        border-radius: 4px;
       }
       .photo-empty {
         display: grid;
@@ -765,6 +759,10 @@
         }
         .panel {
           grid-template-columns: 1fr;
+        }
+        .photo-gallery {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
         }
       }
       @media (max-width: 680px) {
@@ -865,7 +863,7 @@
           grid-row: auto;
         }
         .photo-gallery {
-          grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 10px;
         }
         .future {
@@ -1164,16 +1162,9 @@ I love you, wifey. Happy two years. ♡`,
         const figure = document.createElement("figure");
         figure.className = "photo-card";
         const image = document.createElement("img");
-        const caption =
-          fileName
-            .replace(/\.[^.]+$/, "")
-            .replace(/[-_]+/g, " ")
-            .trim() || "Photo memory";
         image.src = `photos/${encodeURIComponent(fileName)}`;
-        image.alt = caption || "Photo memory";
+        image.alt = "A favorite moment together";
         image.loading = "lazy";
-        const figcaption = document.createElement("figcaption");
-        figcaption.textContent = caption;
         image.addEventListener("error", () => {
           figure.remove();
           const remaining = photoGallery.querySelectorAll(".photo-card").length;
@@ -1181,9 +1172,10 @@ I love you, wifey. Happy two years. ♡`,
           if (remaining === 0) {
             photoGallery.appendChild(photoEmptyState);
           }
+          photoStatus.hidden = false;
           photoStatus.textContent = `Could not load ${fileName}. Check that it is in photos/ and listed in photos/gallery.js.`;
         });
-        figure.append(image, figcaption);
+        figure.append(image);
         photoGallery.appendChild(figure);
         return true;
       }
@@ -1195,9 +1187,8 @@ I love you, wifey. Happy two years. ♡`,
         if (renderedPhotos > 0) {
           photoEmptyState.remove();
           updatePhotoCount(renderedPhotos);
-          photoStatus.textContent = `${renderedPhotos} ${
-            renderedPhotos === 1 ? "photo" : "photos"
-          } listed in photos/gallery.js.`;
+          photoStatus.hidden = true;
+          photoStatus.textContent = "";
         } else if (invalidEntries > 0) {
           photoStatus.textContent =
             "Check photos/gallery.js: photo entries should be filenames inside photos/.";
